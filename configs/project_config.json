@@ -1,31 +1,53 @@
 {
   "project": {
-    "name": "PROJECT_NAME",
-    "slug": "PROJECT_SLUG",
-    "domain": "DOMAIN",
-    "task_type": "binary_classification | regression | multiclass_classification | multi_output_regression",
-    "prediction_task": "PREDICTION_TASK"
+    "name": "building_energy_design_explorer",
+    "task_type": "multi_output_regression",
+    "description": "Predict heating and cooling load from building design attributes."
   },
   "data": {
-    "raw_data_path": "data/raw/dataset.csv",
-    "target_column": "TARGET_COLUMN",
+    "raw_data_path": "data/raw/ENB2012_data.xlsx",
+    "rename_columns": {
+      "X1": "RelativeCompactness",
+      "X2": "SurfaceArea",
+      "X3": "WallArea",
+      "X4": "RoofArea",
+      "X5": "OverallHeight",
+      "X6": "Orientation",
+      "X7": "GlazingArea",
+      "X8": "GlazingAreaDistribution",
+      "Y1": "HeatingLoad",
+      "Y2": "CoolingLoad"
+    },
+    "target_columns": ["HeatingLoad", "CoolingLoad"],
     "id_columns_to_drop": [],
-    "numeric_features": [],
+    "numeric_features": [
+      "RelativeCompactness",
+      "SurfaceArea",
+      "WallArea",
+      "RoofArea",
+      "OverallHeight",
+      "Orientation",
+      "GlazingArea",
+      "GlazingAreaDistribution"
+    ],
     "categorical_features": [],
+    "random_seed": 314,
     "test_size": 0.15,
     "validation_size": 0.15,
-    "random_seed": 314
+    "fetch_ucirepo_if_missing": false,
+    "ucirepo_id": 242
   },
   "training": {
-    "epochs": 1000,
     "learning_rate": 0.001,
-    "batch_size": null,
-    "primary_metric": "PRIMARY_METRIC"
+    "epochs": 15000,
+    "weight_decay": 0.0,
+    "patience": 500
+  },
+  "benchmarks": {
+    "models": []
   },
   "deployment": {
     "selected_model_name": "tiny",
-    "require_selected_architecture": true,
-    "export_logits": true,
     "output_dir": "artifacts/deployment"
   }
 }

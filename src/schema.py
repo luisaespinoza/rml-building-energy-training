@@ -33,6 +33,11 @@ def export_preprocessing_schema(preprocessor, config: dict[str, Any], input_dim:
             schema["categories"][name] = [str(cat) for cat in cats]
             schema["feature_names_out"].extend([f"{name}_{cat}" for cat in cats])
 
+    if len(schema["feature_names_out"]) != input_dim:
+        raise ValueError(
+            f"Schema feature count mismatch: {len(schema['feature_names_out'])} names for input_dim={input_dim}"
+        )
+
     path = Path(output_path)
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8") as f:

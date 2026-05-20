@@ -1,0 +1,13 @@
+ucimlrepo is a Python package that provides access to the UCI Machine Learning Repository,
+which is a collection of datasets for machine learning research.
+You can use this package to easily download and load datasets from the repository.
+To install the ucimlrepo package, you can use pip, which is the package installer for Python.
+
+
+Open your terminal or command prompt and run the following command:
+    pip install ucimlrepo
+
+Then just import it when you need to use it in your Python code:
+    from ucimlrepo import fetch_ucirepo
+    # fetch dataset
+    energy_efficiency = fetch_ucirepo(id=242)
