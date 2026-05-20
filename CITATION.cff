@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+title: "Minimal Deployable ML Training Template"
+message: "If you use this template, cite the project repository."
+type: software
+authors:
+  - family-names: "YOUR_LAST_NAME"
+    given-names: "YOUR_FIRST_NAME"
+repository-code: "https://github.com/YOUR_USERNAME/PROJECT_SLUG"
+license: "MIT"
